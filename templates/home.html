@@ -1,0 +1,33 @@
+{% extends "base_grade.html" %}
+
+{% block title %}Calculate Grades{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center mb-4">Student Grade Calculator</h2>
+    <p class="text-center text-muted mb-4">Enter 5 numerical grades (0-100) to calculate the average and letter grade.</p>
+    <form method="POST" action="{{ url_for('home') }}">
+        <div class="mb-3">
+            <label for="grade1" class="form-label">Grade 1:</label>
+            <input type="number" class="form-control" id="grade1" name="grade1" min="0" max="100" step="0.01" value="{{ grade1 if grade1 is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="grade2" class="form-label">Grade 2:</label>
+            <input type="number" class="form-control" id="grade2" name="grade2" min="0" max="100" step="0.01" value="{{ grade2 if grade2 is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="grade3" class="form-label">Grade 3:</label>
+            <input type="number" class="form-control" id="grade3" name="grade3" min="0" max="100" step="0.01" value="{{ grade3 if grade3 is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="grade4" class="form-label">Grade 4:</label>
+            <input type="number" class="form-control" id="grade4" name="grade4" min="0" max="100" step="0.01" value="{{ grade4 if grade4 is not none else '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="grade5" class="form-label">Grade 5:</label>
+            <input type="number" class="form-control" id="grade5" name="grade5" min="0" max="100" step="0.01" value="{{ grade5 if grade5 is not none else '' }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg">Calculate Grade</button>
+    </form>
+</div>
+{% endblock %}

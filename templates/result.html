@@ -1,0 +1,29 @@
+{% extends "base_grade.html" %}
+
+{% block title %}Calculation Result{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm text-center">
+    <h2 class="card-title mb-4">Grade Calculation Result</h2>
+    <div class="result-box bg-light">
+        <p class="lead mb-2">Average Score:</p>
+        <h3 class="display-4 fw-bold text-primary">{{ "%.2f"|format(average) }}%</h3>
+    </div>
+
+    <div class="result-box bg-light mt-4">
+        <p class="lead mb-2">Letter Grade:</p>
+        <h3 class="display-3 fw-bold 
+            {% if letter_grade == 'A' %}letter-grade-A{% 
+            elif letter_grade == 'B' %}letter-grade-B{% 
+            elif letter_grade == 'C' %}letter-grade-C{% 
+            elif letter_grade == 'D' %}letter-grade-D{% 
+            else %}letter-grade-F{% endif %}">
+            {{ letter_grade }}
+        </h3>
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('home') }}" class="btn btn-secondary btn-lg"><i class="fas fa-redo me-2"></i>Calculate Again</a>
+    </div>
+</div>
+{% endblock %}
